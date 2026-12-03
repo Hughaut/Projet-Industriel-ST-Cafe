@@ -14,10 +14,10 @@
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:491:13:BSP_PB_Callback	1
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:509:13:BSP_PB_RisingCallback	1
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:527:6:BSP_PB_IRQHandler	1
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:549:9:BSP_COM_Init	4
+../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:549:9:BSP_COM_Init	6
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:593:9:BSP_COM_DeInit	2
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:620:9:BSP_COM_SelectLogPort	2
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:647:1:__io_putchar	1
+../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:661:9:BSP_COM_RegisterDefaultMspCallbacks	3
+../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:689:9:BSP_COM_RegisterMspCallbacks	4
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:724:26:MX_USART1_Init	1
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:757:13:B1_EXTI_Callback	1
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:766:13:B2_EXTI_Callback	1

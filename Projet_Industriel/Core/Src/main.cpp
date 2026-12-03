@@ -23,6 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "stm32wbaxx_nucleo.h"
 #include "DFRobot_HX711_I2C.h"
 
 /* USER CODE END Includes */

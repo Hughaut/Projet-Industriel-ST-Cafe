@@ -9,6 +9,25 @@ RM := rm -rf
 
 # All of the sources participating in the build are defined here
 -include sources.mk
+-include Utilities/trace/adv_trace/subdir.mk
+-include Utilities/tim_serv/subdir.mk
+-include Utilities/sequencer/subdir.mk
+-include Utilities/misc/subdir.mk
+-include Utilities/lpm/tiny_lpm/subdir.mk
+-include System/Interfaces/subdir.mk
+-include System/Config/LowPower/subdir.mk
+-include System/Config/Debug_GPIO/subdir.mk
+-include STM32_WPAN/Target/subdir.mk
+-include STM32_WPAN/App/subdir.mk
+-include Projects/Common/WPAN/Startup/subdir.mk
+-include Projects/Common/WPAN/Modules/SerialCmdInterpreter/subdir.mk
+-include Projects/Common/WPAN/Modules/RTDebug/subdir.mk
+-include Projects/Common/WPAN/Modules/MemoryManager/subdir.mk
+-include Projects/Common/WPAN/Modules/Log/subdir.mk
+-include Projects/Common/WPAN/Modules/BasicAES/subdir.mk
+-include Projects/Common/WPAN/Modules/subdir.mk
+-include Projects/Common/WPAN/Interfaces/subdir.mk
+-include Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/subdir.mk
 -include Drivers/STM32WBAxx_HAL_Driver/Src/subdir.mk
 -include Drivers/BSP/STM32WBAxx_Nucleo/subdir.mk
 -include Core/Startup/subdir.mk
@@ -85,8 +104,8 @@ all: main-build
 main-build: Projet_Industriel.elf secondary-outputs
 
 # Tool invocations
-Projet_Industriel.elf Projet_Industriel.map: $(OBJS) $(USER_OBJS) C:\Users\hugoa\Desktop\Projet-Industriel-ST-Cafe\Projet_Industriel\STM32WBA65RIVX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-g++ -o "Projet_Industriel.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m33 -T"C:\Users\hugoa\Desktop\Projet-Industriel-ST-Cafe\Projet_Industriel\STM32WBA65RIVX_FLASH.ld" -Wl,-Map="Projet_Industriel.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group
+Projet_Industriel.elf Projet_Industriel.map: $(OBJS) $(USER_OBJS) C:\Users\User\OneDrive\Desktop\projet\Projet-Industriel-ST-Cafe\Projet_Industriel\STM32WBA65RIVX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-g++ -o "Projet_Industriel.elf" @"objects.list" $(USER_OBJS) -Wl,--start-group $(LIBS) -Wl,--end-group -mcpu=cortex-m33 -T"C:\Users\User\OneDrive\Desktop\projet\Projet-Industriel-ST-Cafe\Projet_Industriel\STM32WBA65RIVX_FLASH.ld" -Wl,-Map="Projet_Industriel.map" -Wl,--gc-sections -static -L../Middlewares/ST/STM32_WPAN/link_layer/ll_cmd_lib/lib -L../Middlewares/ST/STM32_WPAN/mac_802_15_4/lib -L../Middlewares/ST/STM32_WPAN/zigbee/stack -L../Middlewares/ST/STM32_WPAN/zigbee/clusters --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -u _printf_float -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

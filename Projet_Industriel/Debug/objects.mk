@@ -5,5 +5,5 @@
 
 USER_OBJS :=
 
-LIBS :=
+LIBS := -l:LinkLayer_802_15_4_V3_0.a -l:wba_mac_lib.a -l:ZigBeeProR23_FFD.a -l:ZigBeeClusters.a
 
