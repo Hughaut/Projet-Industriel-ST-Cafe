@@ -43,11 +43,11 @@
 #include "zcl/zcl.h"
 
 /* USER CODE BEGIN PI */
-
+extern float Balance_Read(void);          /* définie dans main.cpp */
 /* USER CODE END PI */
 
 /* Private defines -----------------------------------------------------------*/
-#define APP_ZIGBEE_CHANNEL                11u
+#define APP_ZIGBEE_CHANNEL                15u
 #define APP_ZIGBEE_CHANNEL_MASK           ( 1u << APP_ZIGBEE_CHANNEL )
 #define APP_ZIGBEE_TX_POWER               ((int8_t) 0)    /* TX-Power is at 0 dBm by default. */
 
@@ -56,7 +56,12 @@
 #define APP_ZIGBEE_DEVICE_ID              ZCL_DEVICE_ONOFF_SWITCH
 
 /* USER CODE BEGIN PD */
-
+#define COORD_ENDPOINT        1u          /* endpoint du coordinateur */
+#define ATTR_PRESENT_VALUE    0x0055u
+#define POIDS_SEUIL           100.0f
+#define POIDS_HYSTERESIS      10.0f
+#define PERIODE_MESURE_MS     5000u
+#define CFG_TASK_BALANCE      CFG_TASK_ZIGBEE_APP1
 /* USER CODE END PD */
 
 // -- Redefine Clusters to better code read --
@@ -73,13 +78,40 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
+static struct ZbZclClusterT *pstPoids;    /* Analog Input : poids en g */
+static struct ZbZclClusterT *pstAlerte;   /* Binary Input : plus de café */
+static UTIL_TIMER_Object_t   stTimerBalance;
 
+static const struct ZbZclAttrT astAttrPoids[] = {
+  { .attributeId = ATTR_PRESENT_VALUE, .dataType = ZCL_DATATYPE_FLOATING_SINGLE,
+    .flags = ZCL_ATTR_FLAG_REPORTABLE, .reporting = { .interval_min = 1, .interval_max = 61 } },
+};
+static const struct ZbZclAttrT astAttrAlerte[] = {
+  { .attributeId = ATTR_PRESENT_VALUE, .dataType = ZCL_DATATYPE_BOOLEAN,
+    .flags = ZCL_ATTR_FLAG_REPORTABLE, .reporting = { .interval_min = 0, .interval_max = 61 } },
+};
+
+static struct ZbZclClusterT *CreerCluster(enum ZbZclClusterIdT id, const struct ZbZclAttrT *attr)
+{
+  struct ZbZclClusterT *c = ZbZclClusterAlloc(stZigbeeAppInfo.pstZigbee, sizeof(struct ZbZclClusterT),
+                                              id, APP_ZIGBEE_ENDPOINT, ZCL_DIRECTION_TO_SERVER);
+  assert(c != NULL);
+  if (ZbZclAttrAppendList(c, attr, 1) != ZCL_STATUS_SUCCESS ||
+      ZbZclClusterAttach(c) != ZCL_STATUS_SUCCESS ||
+      !ZbZclClusterEndpointRegister(c))
+  {
+    printf("Erreur creation cluster 0x%04X\r\n", id);
+  }
+  return c;
+}
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 
 /* USER CODE BEGIN PFP */
-
+static void Balance_Task(void);
+static void Balance_TimerCallback(void *arg);
+static void Lier(uint16_t clusterId);
 /* USER CODE END PFP */
 
 /* Functions Definition ------------------------------------------------------*/
@@ -102,7 +134,8 @@ void APP_ZIGBEE_ApplicationInit(void)
   stZigbeeAppInfo.bNwkStartup = true;
 
   /* USER CODE BEGIN APP_ZIGBEE_ApplicationInit */
-
+  UTIL_SEQ_RegTask(1u << CFG_TASK_BALANCE, UTIL_SEQ_RFU, Balance_Task);
+  UTIL_TIMER_Create(&stTimerBalance, PERIODE_MESURE_MS, UTIL_TIMER_PERIODIC, Balance_TimerCallback, NULL);
   /* USER CODE END APP_ZIGBEE_ApplicationInit */
 
   /* Initialize Zigbee stack layers */
@@ -117,7 +150,9 @@ void APP_ZIGBEE_ApplicationInit(void)
 void APP_ZIGBEE_ApplicationStart( void )
 {
   /* USER CODE BEGIN APP_ZIGBEE_ApplicationStart */
-
+	Lier(ZCL_CLUSTER_ANALOG_INPUT_BASIC);
+	Lier(ZCL_CLUSTER_BINARY_INPUT_BASIC);
+	UTIL_TIMER_Start(&stTimerBalance);
   /* USER CODE END APP_ZIGBEE_ApplicationStart */
 
 #if ( CFG_LPM_LEVEL != 0)
@@ -150,7 +185,8 @@ void APP_ZIGBEE_ConfigEndpoints(void)
   assert( stConfig.status == ZB_STATUS_SUCCESS );
 
   /* USER CODE BEGIN APP_ZIGBEE_ConfigEndpoints2 */
-
+  pstPoids  = CreerCluster(ZCL_CLUSTER_ANALOG_INPUT_BASIC, astAttrPoids);
+  pstAlerte = CreerCluster(ZCL_CLUSTER_BINARY_INPUT_BASIC, astAttrAlerte);
   /* USER CODE END APP_ZIGBEE_ConfigEndpoints2 */
 }
 
@@ -240,5 +276,43 @@ void APP_ZIGBEE_PrintApplicationInfo(void)
 }
 
 /* USER CODE BEGIN FD_LOCAL_FUNCTIONS */
+static void Balance_Task(void)
+{
+  static bool bAlerte = false;
+  float poids = Balance_Read();
+  uint8_t buf[4];
 
+  if (poids < POIDS_SEUIL)                          bAlerte = true;
+  else if (poids > POIDS_SEUIL + POIDS_HYSTERESIS)  bAlerte = false;
+
+  memcpy(buf, &poids, sizeof(buf));                 /* float little-endian */
+  (void)ZbZclAttrWrite(pstPoids, NULL, ATTR_PRESENT_VALUE, buf, sizeof(buf), ZCL_ATTR_WRITE_FLAG_FORCE);
+  (void)ZbZclAttrIntegerWrite(pstAlerte, ATTR_PRESENT_VALUE, bAlerte ? 1 : 0);
+
+  printf("Poids : %d g, alerte : %d\r\n", (int)poids, bAlerte);
+}
+
+static void Balance_TimerCallback(void *arg)
+{
+  UNUSED(arg);
+  UTIL_SEQ_SetTask(1u << CFG_TASK_BALANCE, CFG_SEQ_PRIO_1);
+}
+
+/* Liaison (binding) vers le coordinateur : les rapports lui seront envoyés */
+static void Lier(uint16_t clusterId)
+{
+  struct ZbApsmeBindReqT  req;
+  struct ZbApsmeBindConfT conf;
+
+  memset(&req, 0, sizeof(req));
+  req.srcExtAddr   = ZbExtendedAddress(stZigbeeAppInfo.pstZigbee);
+  req.srcEndpt     = APP_ZIGBEE_ENDPOINT;
+  req.clusterId    = clusterId;
+  req.dst.mode     = ZB_APSDE_ADDRMODE_EXT;
+  req.dst.endpoint = COORD_ENDPOINT;
+  ZbApsGet(stZigbeeAppInfo.pstZigbee, ZB_APS_IB_ID_TRUST_CENTER_ADDRESS,
+           &req.dst.extAddr, sizeof(req.dst.extAddr));
+  ZbApsmeBindReq(stZigbeeAppInfo.pstZigbee, &req, &conf);
+  printf("Binding 0x%04X : status 0x%02X\r\n", clusterId, conf.status);
+}
 /* USER CODE END FD_LOCAL_FUNCTIONS */

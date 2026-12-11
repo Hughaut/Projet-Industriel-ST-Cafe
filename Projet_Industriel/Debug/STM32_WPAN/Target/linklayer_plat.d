@@ -80,7 +80,9 @@ STM32_WPAN/Target/linklayer_plat.o: ../STM32_WPAN/Target/linklayer_plat.c \
  ../System/Config/common_wpan_conf.h \
  ../Utilities/trace/adv_trace/stm32_adv_trace.h \
  ../Projects/Common/WPAN/Modules/Log/log_module.h \
- ../System/Config/Log/log_module_conf.h
+ ../System/Config/Log/log_module_conf.h \
+ ../Utilities/lpm/tiny_lpm/stm32_lpm.h \
+ ../System/Interfaces/stm32_lpm_if.h
 ../Drivers/STM32WBAxx_HAL_Driver/Inc/stm32wbaxx_hal.h:
 ../Core/Inc/stm32wbaxx_hal_conf.h:
 ../Drivers/STM32WBAxx_HAL_Driver/Inc/stm32wbaxx_hal_dma.h:
@@ -169,3 +171,5 @@ STM32_WPAN/Target/linklayer_plat.o: ../STM32_WPAN/Target/linklayer_plat.c \
 ../Utilities/trace/adv_trace/stm32_adv_trace.h:
 ../Projects/Common/WPAN/Modules/Log/log_module.h:
 ../System/Config/Log/log_module_conf.h:
+../Utilities/lpm/tiny_lpm/stm32_lpm.h:
+../System/Interfaces/stm32_lpm_if.h:

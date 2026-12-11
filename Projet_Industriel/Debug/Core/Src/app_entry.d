@@ -97,6 +97,10 @@ Core/Src/app_entry.o: ../Core/Src/app_entry.c ../Core/Inc/app_common.h \
  ../Middlewares/ST/STM32_WPAN/zigbee/include/zigbee.zdo.h \
  ../STM32_WPAN/App/app_zigbee_utility.h ../Core/Inc/app_entry.h \
  ../Core/Inc/stm32_rtos.h ../Utilities/sequencer/stm32_seq.h \
+ ../Projects/Common/WPAN/Modules/app_sys.h \
+ ../System/Config/common_wpan_conf.h \
+ ../Utilities/trace/adv_trace/stm32_adv_trace.h \
+ ../Utilities/lpm/tiny_lpm/stm32_lpm.h \
  ../Utilities/tim_serv/stm32_timer.h \
  ../Projects/Common/WPAN/Modules/MemoryManager/advanced_memory_manager.h \
  ../Projects/Common/WPAN/Modules/stm_list.h \
@@ -104,8 +108,6 @@ Core/Src/app_entry.o: ../Core/Src/app_entry.c ../Core/Inc/app_common.h \
  ../Projects/Common/WPAN/Modules/MemoryManager/stm32_mm.h \
  ../Projects/Common/WPAN/Modules/otp.h \
  ../Projects/Common/WPAN/Modules/scm.h \
- ../System/Config/common_wpan_conf.h \
- ../Utilities/trace/adv_trace/stm32_adv_trace.h \
  ../System/Interfaces/stm32_lpm_if.h
 ../Core/Inc/app_common.h:
 ../Core/Inc/app_conf.h:
@@ -215,6 +217,10 @@ Core/Src/app_entry.o: ../Core/Src/app_entry.c ../Core/Inc/app_common.h \
 ../Core/Inc/app_entry.h:
 ../Core/Inc/stm32_rtos.h:
 ../Utilities/sequencer/stm32_seq.h:
+../Projects/Common/WPAN/Modules/app_sys.h:
+../System/Config/common_wpan_conf.h:
+../Utilities/trace/adv_trace/stm32_adv_trace.h:
+../Utilities/lpm/tiny_lpm/stm32_lpm.h:
 ../Utilities/tim_serv/stm32_timer.h:
 ../Projects/Common/WPAN/Modules/MemoryManager/advanced_memory_manager.h:
 ../Projects/Common/WPAN/Modules/stm_list.h:
@@ -222,6 +228,4 @@ Core/Src/app_entry.o: ../Core/Src/app_entry.c ../Core/Inc/app_common.h \
 ../Projects/Common/WPAN/Modules/MemoryManager/stm32_mm.h:
 ../Projects/Common/WPAN/Modules/otp.h:
 ../Projects/Common/WPAN/Modules/scm.h:
-../System/Config/common_wpan_conf.h:
-../Utilities/trace/adv_trace/stm32_adv_trace.h:
 ../System/Interfaces/stm32_lpm_if.h:
