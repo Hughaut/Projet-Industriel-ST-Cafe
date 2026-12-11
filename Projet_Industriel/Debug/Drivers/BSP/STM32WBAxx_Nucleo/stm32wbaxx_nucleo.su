@@ -14,16 +14,9 @@
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:491:13:BSP_PB_Callback	16	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:509:13:BSP_PB_RisingCallback	16	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:527:6:BSP_PB_IRQHandler	16	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:549:9:BSP_COM_Init	24	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:593:9:BSP_COM_DeInit	24	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:620:9:BSP_COM_SelectLogPort	16	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:647:1:__io_putchar	16	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:724:26:MX_USART1_Init	16	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:757:13:B1_EXTI_Callback	8	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:766:13:B2_EXTI_Callback	8	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:775:13:B3_EXTI_Callback	8	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:784:13:B1_EXTI_Rising_Callback	8	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:793:13:B2_EXTI_Rising_Callback	8	static
 ../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:802:13:B3_EXTI_Rising_Callback	8	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:813:13:UART_MspInit	48	static
-../Drivers/BSP/STM32WBAxx_Nucleo/stm32wbaxx_nucleo.c:844:13:UART_MspDeInit	16	static

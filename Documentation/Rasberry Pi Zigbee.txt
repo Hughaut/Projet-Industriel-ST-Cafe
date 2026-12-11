@@ -37,3 +37,12 @@ cd /home/pi/domotique
 Pour stopper les conteneurs :     podman-compose down
 
 Pour démarrer les conteneurs :  podman-compose up
+
+Commandes utiles :
+sudo raspi-config
+
+sudo poweroff 
+
+zigbee2mqtt :
+	channel : 15
+	pan_id : 37461

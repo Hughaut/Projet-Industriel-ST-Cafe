@@ -1,0 +1,8 @@
+Start-Service mosquitto
+Get-Service mosquitto
+
+cd C:\zigbee2mqtt
+
+pnpm start
+
+aller sur http://localhost:8080/

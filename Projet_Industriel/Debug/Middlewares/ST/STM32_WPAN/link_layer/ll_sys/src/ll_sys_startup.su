@@ -1,0 +1,5 @@
+../Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:67:6:ll_sys_mac_cntrl_init	8	static
+../Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:80:6:ll_sys_thread_init	8	static
+../Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:92:13:ll_sys_dependencies_init	16	static
+../Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:113:13:ll_init	8	static
+../Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:136:13:ll_sys_handle_missed_event_cb	16	static

@@ -1,9 +1,17 @@
-../Core/Src/main.cpp:78:16:int _write(int, char*, int)	1
-../Core/Src/main.cpp:90:5:int main()	4
-../Core/Src/main.cpp:219:6:void SystemClock_Config()	4
-../Core/Src/main.cpp:277:13:void MX_I2C1_Init()	4
-../Core/Src/main.cpp:325:13:void MX_USART2_UART_Init()	5
-../Core/Src/main.cpp:373:13:void MX_GPIO_Init()	1
-../Core/Src/main.cpp:407:6:void Error_Handler()	1
-../Core/Src/main.cpp:416:1:void __static_initialization_and_destruction_0()	1
-../Core/Src/main.cpp:416:1:cpp)	1
+../Drivers/STM32WBAxx_HAL_Driver/Inc/stm32wbaxx_ll_pwr.h:852:22:void LL_PWR_SetICacheRAMStopRetention(uint32_t)	1
+../Drivers/STM32WBAxx_HAL_Driver/Inc/stm32wbaxx_ll_icache.h:219:22:void LL_ICACHE_Enable()	1
+../Drivers/STM32WBAxx_HAL_Driver/Inc/stm32wbaxx_ll_icache.h:252:22:void LL_ICACHE_SetMode(uint32_t)	1
+../Core/Src/main.cpp:84:16:int _write(int, char*, int)	1
+../Core/Src/main.cpp:96:5:int main()	3
+../Core/Src/main.cpp:227:6:void SystemClock_Config()	4
+../Core/Src/main.cpp:285:6:void PeriphCommonClock_Config()	2
+../Core/Src/main.cpp:305:13:void MX_I2C1_Init()	4
+../Core/Src/main.cpp:353:6:void MX_ICACHE_Init()	1
+../Core/Src/main.cpp:383:6:void MX_RAMCFG_Init()	3
+../Core/Src/main.cpp:416:6:void MX_RNG_Init()	2
+../Core/Src/main.cpp:443:6:void MX_RTC_Init()	5
+../Core/Src/main.cpp:513:13:void MX_USART2_UART_Init()	5
+../Core/Src/main.cpp:561:13:void MX_GPIO_Init()	1
+../Core/Src/main.cpp:595:6:void Error_Handler()	1
+../Core/Src/main.cpp:604:1:void __static_initialization_and_destruction_0()	1
+../Core/Src/main.cpp:604:1:cpp)	1
