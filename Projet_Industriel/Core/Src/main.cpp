@@ -24,6 +24,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "DFRobot_HX711_I2C.h"
+#include "detection_cafe.h"
 
 /* USER CODE END Includes */
 
@@ -41,7 +42,6 @@
 
 #define CALIBRATION_VALUE  1987.430054f
 
-#define POIDS_SEUIL 100
 
 // Intervalle entre deux lectures de la balance (en millisecondes)
 #define PERIODE_LECTURE_MS 500
@@ -210,37 +210,30 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-<<<<<<< Updated upstream
-	  /*// Test de la balance
-	  float weight = MyScale.readWeight(20); // moyenne sur 20 valeurs
-	  printf("Poids : %f\r\n", weight);
-=======
 	  // Lecture non bloquante : on ne lit la balance que si
 	  // PERIODE_LECTURE_MS millisecondes se sont écoulées depuis la dernière lecture.
-	  // Le reste du temps, la boucle continue de tourner librement
-	  // (important plus tard pour laisser la pile Zigbee travailler).
+	  // Le reste du temps, la boucle continue de tourner librement,
+	  // ce qui laisse MX_APPE_Process() (la pile Zigbee) travailler.
 	  if (HAL_GetTick() - derniereLecture >= PERIODE_LECTURE_MS)
 	  {
 		  derniereLecture = HAL_GetTick();
->>>>>>> Stashed changes
 
 		  float poids = MyScale.readWeight(NB_MESURES_MOYENNE);
-		  printf("Poids : %.1f g\r\n", poids);
 
-<<<<<<< Updated upstream
-	  if(weight < POIDS_SEUIL){
-		  // Partie a modifier pour envoyer une alerte
-		  printf(" --- Alert plus de cafe --- \r\n");
-	  }*/
-=======
-		  if (poids < POIDS_SEUIL) {
-			  // Partie a remplacer par l'algorithme de detection (etape suivante)
-			  printf(" --- Alert plus de cafe --- \r\n");
+		  // On donne le poids a l'algorithme de detection, qui decide quoi faire
+		  Decision decision = traiterMesure(poids);
+
+		  printf("Poids : %.1f g | Sachets : %d\r\n", poids, getNbSachets());
+
+		  if (decision == ENVOYER_ALERTE) {
+			  // A completer : envoi de l'alerte par Zigbee
+			  printf(" --- ALERTE : plus beaucoup de cafe --- \r\n");
+		  }
+		  else if (decision == FIN_ALERTE) {
+			  // A completer : envoi de la fin d'alerte par Zigbee
+			  printf(" --- Fin d'alerte : balance rechargee --- \r\n");
 		  }
 	  }
->>>>>>> Stashed changes
-
-	  // Plus tard : MX_APPE_Process(); ici, pour la pile Zigbee
 
     /* USER CODE END WHILE */
 	MX_APPE_Process();
