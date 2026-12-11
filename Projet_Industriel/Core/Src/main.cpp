@@ -43,6 +43,13 @@
 
 #define POIDS_SEUIL 100
 
+// Intervalle entre deux lectures de la balance (en millisecondes)
+#define PERIODE_LECTURE_MS 500
+
+// Nombre de mesures moyennées par le capteur à chaque lecture
+// (moins de mesures = lecture plus rapide, donc programme moins bloqué)
+#define NB_MESURES_MOYENNE 5
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -65,6 +72,9 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 DFRobot_HX711_I2C MyScale(&hi2c1, HX711_I2C_ADDR);
+
+// Moment (en ms depuis le démarrage) de la dernière lecture de la balance
+uint32_t derniereLecture = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -200,17 +210,37 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+<<<<<<< Updated upstream
 	  /*// Test de la balance
 	  float weight = MyScale.readWeight(20); // moyenne sur 20 valeurs
 	  printf("Poids : %f\r\n", weight);
+=======
+	  // Lecture non bloquante : on ne lit la balance que si
+	  // PERIODE_LECTURE_MS millisecondes se sont écoulées depuis la dernière lecture.
+	  // Le reste du temps, la boucle continue de tourner librement
+	  // (important plus tard pour laisser la pile Zigbee travailler).
+	  if (HAL_GetTick() - derniereLecture >= PERIODE_LECTURE_MS)
+	  {
+		  derniereLecture = HAL_GetTick();
+>>>>>>> Stashed changes
 
-	  // Le delai sera a modifier pour correspondre a l'usage
-	  HAL_Delay(1000);
+		  float poids = MyScale.readWeight(NB_MESURES_MOYENNE);
+		  printf("Poids : %.1f g\r\n", poids);
 
+<<<<<<< Updated upstream
 	  if(weight < POIDS_SEUIL){
 		  // Partie a modifier pour envoyer une alerte
 		  printf(" --- Alert plus de cafe --- \r\n");
 	  }*/
+=======
+		  if (poids < POIDS_SEUIL) {
+			  // Partie a remplacer par l'algorithme de detection (etape suivante)
+			  printf(" --- Alert plus de cafe --- \r\n");
+		  }
+	  }
+>>>>>>> Stashed changes
+
+	  // Plus tard : MX_APPE_Process(); ici, pour la pile Zigbee
 
     /* USER CODE END WHILE */
 	MX_APPE_Process();
